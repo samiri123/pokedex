@@ -1,22 +1,10 @@
 import { createInterface } from "readline/promises";
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
-import { CLICommand } from "./commands.js";
+import { getCommands } from "./commands.js";
+import { State } from "./state.js";
 
-export function getCommands(): Record<string, CLICommand> {
-  return {
-    exit: {
-      name: "exit",
-      description: "Exit the Pokedox",
-      callback: commandExit,
-    },
-    help: {
-      name: "help",
-      description: "Display a help message",
-      callback: commandHelp,
-    },
-  };
-}
+
 
 export function cleanInput(input: string): string[] {
   return input
@@ -26,12 +14,9 @@ export function cleanInput(input: string): string[] {
     .filter((word) => word !== "");
 }
 
-export function startREPL(): void {
-  const rl = createInterface({
-    input: process.stdin,
-    output: process.stdout,
-    prompt: "Pokedox > ",
-  });
+export function startREPL(state: State): void {
+  const rl = state.rl;
+  const commands = state.commands;
   rl.prompt();
   rl.on("line", (input) => {
     const words = cleanInput(input);
@@ -48,9 +33,9 @@ export function startREPL(): void {
       return;
     }
     try {
-      command.callback(commands);
+      command.callback({commands: commands, rl: rl});
       rl.prompt();
-    } catch (error) {
+    } catch (error) {  
       console.error(
         `Some errors came up during the execution of the command ${command.name}: `,
         error,
