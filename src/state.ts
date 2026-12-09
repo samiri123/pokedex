@@ -13,7 +13,7 @@ export type State = {
   rl: Interface;
   commands: Record<string, CLICommand>;
   pokeApi: PokeAPI;
-  nextLocationsURL: string | null;
+  nextLocationsURL: string;
   previousLocationsURL: string | null;
 }
 
@@ -26,6 +26,6 @@ export function initState(): State {
   const commands = getCommands()
   const pokeApi = new PokeAPI();
   return {
-    commands, rl, pokeApi, nextLocationsURL: null, previousLocationsURL: null
+    commands, rl, pokeApi, nextLocationsURL: "", previousLocationsURL: ""
   }
 }
