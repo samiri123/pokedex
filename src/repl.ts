@@ -4,8 +4,6 @@ import { commandHelp } from "./command_help.js";
 import { getCommands } from "./commands.js";
 import { State } from "./state.js";
 
-
-
 export function cleanInput(input: string): string[] {
   return input
     .toLowerCase()
@@ -14,11 +12,10 @@ export function cleanInput(input: string): string[] {
     .filter((word) => word !== "");
 }
 
-export function startREPL(state: State): void {
+export async function startREPL(state: State): Promise<void> {
   const rl = state.rl;
-  const commands = state.commands;
   rl.prompt();
-  rl.on("line", (input) => {
+  rl.on("line", async (input) => {
     const words = cleanInput(input);
     if (words.length === 0) {
       rl.prompt();
@@ -33,13 +30,12 @@ export function startREPL(state: State): void {
       return;
     }
     try {
-      command.callback({commands: commands, rl: rl});
-      rl.prompt();
-    } catch (error) {  
-      console.error(
-        `Some errors came up during the execution of the command ${command.name}: `,
-        error,
+      await command.callback(state);
+    } catch (error) {
+      console.log(
+        `Some errors came up during the execution of the command ${command.name}: ${(error as Error).message}`
       );
     }
+    rl.prompt();
   });
 }
