@@ -30,7 +30,7 @@ export async function startREPL(state: State): Promise<void> {
       return;
     }
     try {
-      await command.callback(state);
+      await command.callback(state, words[1]);
     } catch (error) {
       console.log(
         `Some errors came up during the execution of the command ${command.name}: ${(error as Error).message}`
