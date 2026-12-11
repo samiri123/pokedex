@@ -1,3 +1,4 @@
+import { commandCatch } from "./command_catch.js";
 import { commandExit } from "./command_exit.js";
 import { commandExplore } from "./command_explore.js";
 import { commandHelp } from "./command_help.js";
@@ -31,5 +32,10 @@ export function getCommands(): Record<string, CLICommand> {
       description: "Displays all Pokemons of a given area",
       callback: commandExplore,
     },
+    catch: {
+      name: "catch <pokemon_name>",
+      description: "Try to catch a pokemon",
+      callback: commandCatch,
+    }
   };
 }

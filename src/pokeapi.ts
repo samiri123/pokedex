@@ -60,10 +60,36 @@ export class PokeAPI {
       );
     }
   }
+
+  async fetchPokemon(pokemonName: string): Promise<Pokemon> {
+    const url = `${PokeAPI.baseURL}/pokemon/${pokemonName}`;
+    const possibleHit = this.pokeCache.get<Pokemon>(pokemonName);
+    if (possibleHit) {
+      return possibleHit;
+    }
+    try {
+      const response = await fetch(url, {
+        method: "GET",
+        mode: "cors",
+      });
+      if (!response.ok) {
+        throw new Error("Response was not ok");
+      }
+      const jsonPokemon = await response.json();
+      const { name, base_experience } = jsonPokemon;
+      const pokemon: Pokemon = { name, base_experience };
+      this.pokeCache.add<Pokemon>(pokemonName, pokemon);
+      return pokemon
+    } catch (error) {
+      throw new Error(`Something went wrong during the fetch of the pokemon ${pokemonName}: ${(error as Error).message}`);
+    }
+  }
+  
   closeCache() {
     this.pokeCache.stopReapLoop();
   }
 }
+
 export type ShallowLocations = {
   count: number;
   next: string;
@@ -126,3 +152,8 @@ export type Location = {
     }[];
   }[];
 };
+
+export type Pokemon = {
+  name: string;
+  base_experience: number;
+}
