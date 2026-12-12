@@ -15,19 +15,19 @@ export type State = {
   pokeApi: PokeAPI;
   nextLocationsURL: string;
   previousLocationsURL: string | null;
-  pokedox: Record<string, Pokemon>;
+  pokedex: Record<string, Pokemon>;
 }
 
 export function initState(): State {
   const rl = createInterface({
     input: process.stdin,
     output: process.stdout,
-    prompt: "Pokedox > ",
+    prompt: "Pokedex > ",
   });
   const commands = getCommands()
   const pokeApi = new PokeAPI();
-  const pokedox: Record<string, Pokemon> = {};
+  const pokedex: Record<string, Pokemon> = {};
   return {
-    commands, rl, pokeApi, nextLocationsURL: "", previousLocationsURL: "", pokedox
+    commands, rl, pokeApi, nextLocationsURL: "", previousLocationsURL: "", pokedex
   }
 }

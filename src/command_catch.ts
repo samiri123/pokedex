@@ -17,9 +17,10 @@ export async function commandCatch(state: State, ...args: string[]) {
     //we just use a trashhold of 40 for that
     const roll = Math.random() * (pokemon.base_experience);
     console.log();
-    if (roll < 40) {
+    if (roll < 30) {
       console.log(`${pokemonName} was caught!`);
-      state.pokedox[pokemonName] = pokemon;
+      state.pokedex[pokemonName] = pokemon;
+      console.log("You may now inspect it with the inspect command.")
     } else {
       console.log(`${pokemonName} escaped!`);
     }
